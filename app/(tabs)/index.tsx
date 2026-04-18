@@ -1,15 +1,20 @@
 import React, { useState } from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
 
 export default function App() {
-  const [board, setBoard] = useState(Array(9).fill(null));
+  const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null));
   const [isX, setIsX] = useState(true);
 
   const checkWinner = (b: (string | null)[]) => {
     const lines = [
-      [0,1,2],[3,4,5],[6,7,8],
-      [0,3,6],[1,4,7],[2,5,8],
-      [0,4,8],[2,4,6],
+      [0, 1, 2],
+      [3, 4, 5],
+      [6, 7, 8],
+      [0, 3, 6],
+      [1, 4, 7],
+      [2, 5, 8],
+      [0, 4, 8],
+      [2, 4, 6],
     ];
 
     for (let line of lines) {
@@ -21,16 +26,22 @@ export default function App() {
     return null;
   };
 
+  const checkDraw = (b: (string | null)[]) => {
+    return b.every((cell) => cell !== null);
+  };
+
   const handlePress = (index: number) => {
     if (board[index] || checkWinner(board)) return;
 
     const newBoard = [...board];
     newBoard[index] = isX ? "X" : "O";
+
     setBoard(newBoard);
     setIsX(!isX);
   };
 
   const winner = checkWinner(board);
+  const draw = checkDraw(board);
 
   const resetGame = () => {
     setBoard(Array(9).fill(null));
@@ -39,12 +50,14 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Tic Tac</Text>
+      <Text style={styles.title}>Tic Tac Toe</Text>
 
       <Text style={styles.status}>
         {winner
-          ? `Winner: ${winner}`
-          : `Turn: ${isX ? "X" : "O"}`}
+          ? `Gagnant : ${winner}`
+          : draw
+          ? "Match nul !"
+          : `Tour : ${isX ? "X" : "O"}`}
       </Text>
 
       <View style={styles.grid}>
@@ -69,7 +82,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0f172a", 
+    backgroundColor: "#0f172a",
     alignItems: "center",
     justifyContent: "center",
     padding: 20,
@@ -115,7 +128,7 @@ const styles = StyleSheet.create({
   cellText: {
     fontSize: 42,
     fontWeight: "bold",
-    color: "#38bdf8", 
+    color: "#38bdf8",
   },
 
   resetBtn: {
