@@ -69,45 +69,70 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "white",
+    backgroundColor: "#0f172a", // dark modern navy
     alignItems: "center",
     justifyContent: "center",
+    padding: 20,
   },
+
   title: {
-    fontSize: 30,
+    fontSize: 34,
+    fontWeight: "bold",
+    color: "white",
     marginBottom: 10,
-    color: "black",
+    letterSpacing: 1,
   },
+
   status: {
-    fontSize: 20,
-    marginBottom: 20,
-    color: "black",
+    fontSize: 18,
+    color: "#94a3b8",
+    marginBottom: 25,
   },
+
   grid: {
-    width: 300,
-    height: 300,
+    width: 320,
+    height: 320,
     flexDirection: "row",
     flexWrap: "wrap",
+    backgroundColor: "#1e293b",
+    borderRadius: 20,
+    padding: 10,
+    shadowColor: "#000",
+    shadowOpacity: 0.3,
+    shadowRadius: 10,
+    elevation: 10,
   },
+
   cell: {
     width: "33.33%",
     height: "33.33%",
-    borderWidth: 1,
     justifyContent: "center",
     alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#334155",
   },
+
   cellText: {
-    fontSize: 40,
+    fontSize: 42,
     fontWeight: "bold",
+    color: "#38bdf8", // blue neon
   },
+
   resetBtn: {
-    marginTop: 20,
-    padding: 10,
-    backgroundColor: "#111827",
-    borderRadius: 10,
+    marginTop: 30,
+    paddingVertical: 12,
+    paddingHorizontal: 30,
+    backgroundColor: "#38bdf8",
+    borderRadius: 12,
+    shadowColor: "#38bdf8",
+    shadowOpacity: 0.4,
+    shadowRadius: 10,
+    elevation: 5,
   },
+
   resetText: {
-    color: "white",
+    color: "#0f172a",
     fontSize: 18,
+    fontWeight: "bold",
   },
 });
