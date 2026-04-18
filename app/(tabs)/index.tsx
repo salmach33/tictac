@@ -39,7 +39,7 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Tic Tac Toe</Text>
+      <Text style={styles.title}>Tic Tac</Text>
 
       <Text style={styles.status}>
         {winner
@@ -69,7 +69,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#0f172a", // dark modern navy
+    backgroundColor: "#0f172a", 
     alignItems: "center",
     justifyContent: "center",
     padding: 20,
@@ -115,7 +115,7 @@ const styles = StyleSheet.create({
   cellText: {
     fontSize: 42,
     fontWeight: "bold",
-    color: "#38bdf8", // blue neon
+    color: "#38bdf8", 
   },
 
   resetBtn: {
