@@ -50,13 +50,13 @@ export default function App() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Tic Tac Toe</Text>
+      <Text style={styles.title}>Tic Tac</Text>
 
       <Text style={styles.status}>
         {winner
           ? `Gagnant : ${winner}`
           : draw
-          ? "Match nul !"
+          ? "Match nul"
           : `Tour : ${isX ? "X" : "O"}`}
       </Text>
 
